@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Seller Dashboard 🏪</h2>
+<h4>Welcome {{user.username}}</h4>
+
+<a href="/seller/add-product/" class="btn btn-primary mb-3">Add Product</a>
+
+<h3>Your Products</h3>
+
+<table class="table">
+<tr>
+<th>Image</th>
+<th>Name</th>
+<th>Price</th>
+<th>Stock</th>
+</tr>
+
+{% for p in products %}
+<tr>
+<td><img src="{{p.image.url}}" width="60"></td>
+<td>{{p.name}}</td>
+<td>₹{{p.price}}</td>
+<td>{{p.stock}}</td>
+</tr>
+{% empty %}
+<tr><td colspan="4">No products yet</td></tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

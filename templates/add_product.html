@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Add Product</h2>
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+<input type="text" name="name" placeholder="Product name" class="form-control mb-2">
+<input type="number" name="price" placeholder="Price" class="form-control mb-2">
+<textarea name="desc" placeholder="Description" class="form-control mb-2"></textarea>
+<input type="number" name="stock" placeholder="Stock" class="form-control mb-2">
+<input type="file" name="image" class="form-control mb-2">
+
+<button class="btn btn-success">Add Product</button>
+</form>
+
+{% endblock %}

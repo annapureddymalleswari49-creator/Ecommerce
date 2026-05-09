@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5" style="max-width:500px">
+    <h2 class="mb-4">Reset Password 🔐</h2>
+
+    {% if validlink %}
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>New Password</label>
+            {{ form.new_password1 }}
+        </div>
+
+        <div class="mb-3">
+            <label>Confirm Password</label>
+            {{ form.new_password2 }}
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Reset Password</button>
+    </form>
+
+    {% else %}
+    <p style="color:red;">Reset link invalid or expired</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

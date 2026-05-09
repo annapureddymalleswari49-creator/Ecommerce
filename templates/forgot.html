@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Forgot Password</h3>
+
+<form method="post">
+{% csrf_token %}
+<input type="email" name="email" placeholder="Enter email" class="form-control mb-2">
+<button class="btn btn-warning">Send OTP</button>
+</form>
+
+{% if error %}
+<p style="color:red">{{error}}</p>
+{% endif %}
+
+{% endblock %}
